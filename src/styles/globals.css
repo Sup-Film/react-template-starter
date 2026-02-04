@@ -1,6 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Gloock&family=Sora:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;600;700&display=swap");
 @config "../../tailwind.config.js";
 @import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
 
 @layer base {
   :root {
@@ -25,6 +27,19 @@
     --input: 25 6% 82%;
     --ring: 38 92% 52%;
     --radius: 1.2rem;
+
+    /* Admin panel colors */
+    --admin-primary: 217 91% 60%;
+    --admin-primary-soft: 217 92% 18%;
+    --admin-secondary: 213 94% 68%;
+    --admin-accent: 25 95% 53%;
+    --admin-success: 156 72% 45%;
+    --admin-bg: 210 40% 98%;
+    --admin-bg-elevated: 210 40% 96%;
+    --admin-border-subtle: 214 32% 91%;
+    --admin-border-strong: 215 25% 80%;
+    --admin-fg: 222 47% 11%;
+    --admin-fg-muted: 215 16% 47%;
   }
 
   .dark {
@@ -48,6 +63,14 @@
     --border: 24 10% 24%;
     --input: 24 10% 24%;
     --ring: 38 92% 52%;
+
+    /* Admin panel colors (dark) */
+    --admin-bg: 222 47% 7%;
+    --admin-bg-elevated: 222 47% 9%;
+    --admin-border-subtle: 217 19% 27%;
+    --admin-border-strong: 217 19% 35%;
+    --admin-fg: 210 40% 98%;
+    --admin-fg-muted: 215 20% 80%;
   }
 
   * {
@@ -69,21 +92,26 @@
 
   html.dark body {
     background:
-      radial-gradient(1100px 600px at 8% -20%, rgba(190, 128, 40, 0.25), transparent 60%),
-      radial-gradient(900px 550px at 100% 0%, rgba(17, 16, 13, 0.9), transparent 60%),
+      radial-gradient(
+        1100px 600px at 8% -20%,
+        rgba(190, 128, 40, 0.25),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 550px at 100% 0%,
+        rgba(17, 16, 13, 0.9),
+        transparent 60%
+      ),
       linear-gradient(160deg, #0f0e0c 0%, #14130f 100%);
   }
 
   body::before {
-    content: '';
+    content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background-image: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0.18),
-        rgba(0, 0, 0, 0)
-      ),
+    background-image:
+      linear-gradient(120deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0)),
       repeating-linear-gradient(
         135deg,
         rgba(0, 0, 0, 0.04) 0,
@@ -97,7 +125,8 @@
   }
 
   html.dark body::before {
-    background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0)),
+    background-image:
+      linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0)),
       repeating-linear-gradient(
         135deg,
         rgba(255, 255, 255, 0.06) 0,
@@ -113,7 +142,14 @@
   h2,
   h3,
   .font-display {
-    font-family: 'Gloock', 'Times New Roman', serif;
+    font-family: "Fira Sans", "Segoe UI", sans-serif;
+    font-weight: 600;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "Fira Code", monospace;
   }
 
   p {
@@ -156,7 +192,8 @@
 .scroll-reveal {
   --reveal-delay: 0ms;
   --reveal-duration: 600ms;
-  transition: opacity var(--reveal-duration) ease-out,
+  transition:
+    opacity var(--reveal-duration) ease-out,
     transform var(--reveal-duration) ease-out;
   transition-delay: var(--reveal-delay);
   will-change: opacity, transform;
@@ -183,5 +220,47 @@ html.js .scroll-reveal.is-visible {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+:root {
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
